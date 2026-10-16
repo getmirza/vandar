@@ -10,6 +10,8 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import AnyHttpUrl, BaseModel, ConfigDict, Field
 
+from app.tracing import install_tracing
+
 NAME = "vandar"
 BASE = (os.getenv("VANDAR_BASE_URL") or "https://ipg.vandar.io/api/v3").rstrip("/")
 MERCHANT = os.getenv("VANDAR_API_KEY", "")
@@ -17,6 +19,7 @@ PUBLIC_BASE_URL = (os.getenv("PUBLIC_BASE_URL") or "https://getmirza.ir").rstrip
 DB = os.getenv("VANDAR_DB", "/data/vandar.sqlite3")
 PREFIX = "/api/vandar/v1"
 app = FastAPI(title="Mirza Vandar Payment Provider", version=package_version("mirza-vandar-ipg"), docs_url=f"{PREFIX}/docs", openapi_url=f"{PREFIX}/openapi.json")
+install_tracing(app)
 
 
 class PaymentRequest(BaseModel):
